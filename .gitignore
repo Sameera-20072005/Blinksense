@@ -1,22 +1,10 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-*.env
+backend/.venv/
+backend/backend.log
 drowsy_env/
-venv/
-.venv/
-
-# Node
+backend/**/__pycache__/
+backend/.pytest_cache/
 frontend/node_modules/
-
-# Build
+frontend/node_modules-zip.zip
 frontend/dist/
-
-# Data / models
-data/models/*.dat
-
-# Logs
-*.log
-backend.log
+.env
+*.py[cod]

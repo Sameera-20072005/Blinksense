@@ -1,0 +1,6 @@
+import React from 'react'
+import { useApp } from '../context/AppContext'
+export default function AlertCenter() {
+  const { alerts, clearAlerts, acknowledgeAlert } = useApp()
+  return <main className="mx-auto max-w-5xl p-6"><div className="mb-6 flex items-center justify-between"><h1 className="text-3xl font-bold">Alert history</h1><button onClick={() => { if (confirm('Clear alert history?')) clearAlerts() }} className="rounded-lg border px-4 py-2">Clear history</button></div><div className="space-y-3">{alerts.map(a => <article key={a.id} className="rounded-xl border-l-4 border-red-500 bg-white p-5 shadow-sm"><div className="flex flex-wrap items-center justify-between gap-3"><strong className="text-red-700">{a.type || 'Drowsiness'} · {a.severity || 'high'}</strong><time className="text-sm text-slate-500">{new Date(a.timestamp).toLocaleString()}</time></div><p className="mt-2">{a.message}</p><p className="mt-1 text-sm text-slate-500">Closure duration: {Number(a.duration || 0).toFixed(1)} s · {a.acknowledged ? 'Acknowledged' : 'Unacknowledged'}</p>{!a.acknowledged && <button onClick={() => acknowledgeAlert(a.id)} className="mt-3 rounded border px-3 py-1 text-sm">Acknowledge</button>}</article>)}{!alerts.length && <p className="rounded-xl bg-white p-8 text-center text-slate-500">No alerts have been generated.</p>}</div></main>
+}
