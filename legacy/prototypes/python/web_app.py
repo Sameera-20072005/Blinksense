@@ -4,9 +4,12 @@ import threading
 import time
 import json
 import os
+import sys
+from pathlib import Path
 from flask_cors import CORS
 
-app = Flask(__name__)
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+app = Flask(__name__, template_folder=str(PROJECT_ROOT / 'templates'))
 CORS(app)
 
 # Global variables to track detection state
@@ -27,8 +30,8 @@ def start_detection():
     if not detection_active:
         try:
             # Start the detection script
-            detection_process = subprocess.Popen(['python', 'live_detector.py'], 
-                                               cwd=os.getcwd(),
+            detection_process = subprocess.Popen([sys.executable, str(PROJECT_ROOT / 'legacy' / 'prototypes' / 'python' / 'live_detector.py')],
+                                               cwd=PROJECT_ROOT,
                                                stdout=subprocess.PIPE,
                                                stderr=subprocess.PIPE)
             detection_active = True

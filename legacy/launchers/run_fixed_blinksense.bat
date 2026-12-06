@@ -10,5 +10,8 @@ echo Opening browser to http://localhost:5000
 start http://localhost:5000
 echo.
 echo Starting BlinkSense server...
-python blinksense_fixed.py
+set "PROJECT_DIR=%~dp0..\.."
+pushd "%PROJECT_DIR%"
+python legacy\prototypes\python\blinksense_fixed.py
+popd
 pause

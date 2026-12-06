@@ -18,7 +18,11 @@ BlinkSense is a local React/Vite interface with a Python FastAPI service. The br
 - `frontend/src/context/`: shared React state and browser persistence.
 - `frontend/src/pages/`: monitor, dashboard, analytics, storage, alerts, and settings.
 - `documentation/`: audit and validation reports.
-- Legacy root-level scripts, Flask/Jinja pages, and standalone HTML experiments are preserved but are not used by the supported React/FastAPI run path.
+- `legacy/prototypes/html/`: standalone HTML prototypes from earlier iterations.
+- `legacy/prototypes/python/`: older Flask, Streamlit, and OpenCV experiments.
+- `legacy/manual_tests/`: one-off camera and dependency checks.
+- `legacy/launchers/`: batch/Python launchers retained for the older experiments.
+- `src/`, `website/`, `static_website/`, and `templates/`: earlier detector and web experiments kept separate from the supported React/FastAPI run path.
 
 ## Windows PowerShell setup
 

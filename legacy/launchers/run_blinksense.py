@@ -6,7 +6,9 @@ Simple launcher script
 
 import subprocess
 import sys
-import os
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     print("🚗 Starting BlinkSense - Driver Drowsiness Detection System")
@@ -14,7 +16,11 @@ def main():
     
     try:
         # Run the web application
-        subprocess.run([sys.executable, "drowsiness_web_app.py"], check=True)
+        subprocess.run(
+            [sys.executable, str(PROJECT_ROOT / "legacy" / "prototypes" / "python" / "drowsiness_web_app.py")],
+            check=True,
+            cwd=PROJECT_ROOT,
+        )
     except KeyboardInterrupt:
         print("\n👋 BlinkSense stopped by user")
     except Exception as e:
@@ -22,7 +28,7 @@ def main():
         print("\nTroubleshooting:")
         print("1. Make sure your camera is connected")
         print("2. Check if required packages are installed: pip install flask opencv-python numpy")
-        print("3. Try running: python drowsiness_web_app.py")
+        print("3. Try running: python legacy/prototypes/python/drowsiness_web_app.py")
 
 if __name__ == "__main__":
     main()

@@ -1,9 +1,10 @@
 import cv2
 import sys
-import os
+from pathlib import Path
 
 # Add src to path
-sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(PROJECT_ROOT / 'src'))
 
 from improved_detector import ImprovedDrowsinessDetector
 
