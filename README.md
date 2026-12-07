@@ -68,7 +68,7 @@ Run deterministic backend checks from `backend` with `python -m unittest discove
 
 Detection is an assistive prototype, not a substitute for rest or safe driving decisions. The EAR threshold should be tuned for the camera, lighting, and user; no labeled dataset accuracy claim is made.
 
-#Commands
+#Commands for backend
 Step 1: Create a new environment
 py -3.11 -m venv .venv_clean
 
@@ -81,17 +81,11 @@ python -m pip install --upgrade pip
 Step:4 Install dependencies
 python -m pip install --no-cache-dir -r requirements.txt
 
-Let the installation finish completely.
-
-Do not run separate pip install --upgrade numpy or pip install --force-reinstall matplotlib commands afterward.
-4. Verify all packages
-Run this command:
+Step:5 Verify all packages
 python -c "import numpy, cv2, matplotlib, mediapipe, fastapi, pydantic; print('NumPy:', numpy.__version__); print('OpenCV:', cv2.__version__); print('Matplotlib:', matplotlib.__version__); print('MediaPipe:', mediapipe.__version__); print('FastAPI:', fastapi.__version__); print('Pydantic:', pydantic.__version__)"
 
-
-Then:
+Step:6
 python -m pip check
 
-
-5. Test your backend
+Step:7 Test your backend
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
