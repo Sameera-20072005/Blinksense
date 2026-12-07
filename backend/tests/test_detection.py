@@ -2,12 +2,19 @@ import unittest
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fastapi.testclient import TestClient
+from app.main import app
 
 from app.detection.eye_tracking import calculate_ear
 from app.detection.drowsiness_detector import DrowsinessTracker
 
 
 class DetectionTests(unittest.TestCase):
+ def test_websocket_client_disconnect_is_graceful(self):
+    with TestClient(app) as client:
+        with client.websocket_connect("/ws"):
+            pass
+
  def test_known_ear(self):
     points = [(0, 0), (1, 1), (2, 1), (4, 0), (2, -1), (1, -1)]
     self.assertAlmostEqual(calculate_ear(points), 0.5)

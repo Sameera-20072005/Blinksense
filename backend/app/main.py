@@ -37,6 +37,8 @@ async def detection_stream(socket: WebSocket):
         tracker = DrowsinessTracker()
         while True:
             message = await socket.receive()
+            if message["type"] == "websocket.disconnect":
+                break
             if message.get("text") == "stop":
                 await socket.send_json({"type": "stopped"})
                 break

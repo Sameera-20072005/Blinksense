@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "**/.venv": true,
+    "**/.venv_clean": true,
+    "**/drowsy_env": true,
+    "**/drowsy-driver-detection": true,
+    "**/node_modules": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/dist": true
+  }
+}

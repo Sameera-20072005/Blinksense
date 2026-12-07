@@ -1,6 +1,14 @@
 backend/.venv/
+backend/.venv_clean/
 backend/backend.log
 drowsy_env/
+**/__pycache__/
+**/.venv/
+**/.venv_clean/
+**/node_modules/
+**/.pytest_cache/
+**/dist/
+drowsy-driver-detection/
 backend/**/__pycache__/
 backend/.pytest_cache/
 frontend/node_modules/
