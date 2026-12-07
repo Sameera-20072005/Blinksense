@@ -26,7 +26,7 @@ BlinkSense is a local React/Vite interface with a Python FastAPI service. The br
 
 ## Windows PowerShell setup
 
-Backend (Python 3.10 or 3.11 is recommended for MediaPipe 0.10.14):
+Backend (Python 3.10 or 3.11 is recommended for MediaPipe 0.10.18):
 
 ```powershell
 cd .\backend
@@ -62,8 +62,36 @@ Run deterministic backend checks from `backend` with `python -m unittest discove
 
 - Camera unavailable: use localhost/HTTPS, grant browser camera permission, and close other apps holding the camera.
 - Backend connection error: verify port 8000 and `/api/health`; set `VITE_API_URL` if using a different host.
-- MediaPipe API error: use the pinned `mediapipe==0.10.14`; newer 1.x package releases do not expose the legacy `solutions.face_mesh` API used here.
+- MediaPipe API error: use the pinned `mediapipe==0.10.18`; newer 1.x package releases do not expose the legacy `solutions.face_mesh` API used here.
 - Audio silent: browsers may require user interaction before Web Audio playback; press Start detection and verify system volume.
 - Empty analytics: analytics samples are in-memory and start accumulating only while detection is running.
 
 Detection is an assistive prototype, not a substitute for rest or safe driving decisions. The EAR threshold should be tuned for the camera, lighting, and user; no labeled dataset accuracy claim is made.
+
+#Commands
+Step 1: Create a new environment
+py -3.11 -m venv .venv_clean
+
+Step 2: Activate it
+.\.venv_clean\Scripts\activate
+
+Step 3: Upgrade pip
+python -m pip install --upgrade pip
+
+Step:4 Install dependencies
+python -m pip install --no-cache-dir -r requirements.txt
+
+Let the installation finish completely.
+
+Do not run separate pip install --upgrade numpy or pip install --force-reinstall matplotlib commands afterward.
+4. Verify all packages
+Run this command:
+python -c "import numpy, cv2, matplotlib, mediapipe, fastapi, pydantic; print('NumPy:', numpy.__version__); print('OpenCV:', cv2.__version__); print('Matplotlib:', matplotlib.__version__); print('MediaPipe:', mediapipe.__version__); print('FastAPI:', fastapi.__version__); print('Pydantic:', pydantic.__version__)"
+
+
+Then:
+python -m pip check
+
+
+5. Test your backend
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload

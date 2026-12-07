@@ -30,7 +30,9 @@ export default function HomePage() {
         }, 100)
       }
       socket.onmessage = event => {
-        const data = JSON.parse(event.data); if (data.type !== 'metrics') return
+        const data = JSON.parse(event.data)
+        if (data.type === 'error') { setCameraError(data.message); return }
+        if (data.type !== 'metrics') return
         onMetric(data)
         if (sessionRef.current) { sessionRef.current.blinks = data.total_blinks || 0; if (data.face_detected && Number.isFinite(data.ear)) { sessionRef.current.ear += data.ear; sessionRef.current.samples++ } }
         if (data.drowsy_event) {

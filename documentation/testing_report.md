@@ -9,7 +9,7 @@
 
 ## Environment constraint
 
-The existing backend `.venv` contains MediaPipe 1.2.3, which has no `mp.solutions` API. The project requirement now pins `mediapipe==0.10.14`, whose `solutions.face_mesh` API is used by the implementation. Install the updated requirements into a fresh Python 3.10/3.11 environment before starting the camera stream. Landmark and physical camera behavior have not been verified on this machine.
+The original backend `.venv` contained MediaPipe 1.2.3, which has no `mp.solutions` API. The project pins `mediapipe==0.10.18`, whose `solutions.face_mesh` API is used by the implementation. Landmark and physical camera behavior still require a real camera test.
 
 ## Remaining verification
 

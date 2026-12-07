@@ -9,7 +9,7 @@ def mediapipe_compatible():
 class FaceEyeDetector:
     def __init__(self):
         if not mediapipe_compatible():
-            raise RuntimeError("This MediaPipe install has no solutions API; install mediapipe==0.10.14")
+            raise RuntimeError("This MediaPipe install has no solutions API; install the project requirements (mediapipe==0.10.18)")
         self.mesh = mp.solutions.face_mesh.FaceMesh(max_num_faces=1, refine_landmarks=True,
             min_detection_confidence=0.5, min_tracking_confidence=0.5)
 

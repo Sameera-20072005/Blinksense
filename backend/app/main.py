@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 import time
 from datetime import datetime, timezone
 
@@ -12,6 +13,7 @@ from .detection.drowsiness_detector import DrowsinessTracker
 from .detection.face_detection import FaceEyeDetector, mediapipe_compatible
 
 app = FastAPI(title="BlinkSense API", version="2.0.0")
+logger = logging.getLogger("blinksense")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_credentials=True, allow_methods=["GET", "POST"], allow_headers=["*"])
 
@@ -73,6 +75,13 @@ async def detection_stream(socket: WebSocket):
             await asyncio.sleep(0.05)
     except WebSocketDisconnect:
         pass
+    except Exception as exc:
+        logger.exception("Detection WebSocket failed")
+        try:
+            await socket.send_json({"type": "error", "message": str(exc)})
+            await socket.close(code=1011, reason="Detection service failed")
+        except (RuntimeError, WebSocketDisconnect):
+            pass
     finally:
         if detector:
             detector.close()
